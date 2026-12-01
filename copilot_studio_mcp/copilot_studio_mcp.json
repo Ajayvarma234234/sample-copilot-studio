@@ -1,0 +1,11 @@
+{
+  "transport": "streamable_http",
+  "url": "https://<copilot-studio-mcp-host>/mcp",
+  "headers": {
+    "X-CopilotStudio-Secret": "<agent-web-channel-security-secret>",
+    "X-Dataverse-Url": "https://<your-environment>.crm.dynamics.com",
+    "X-Azure-Tenant-Id": "<directory-tenant-id>",
+    "X-Azure-Client-Id": "<application-client-id>",
+    "X-Azure-Client-Secret": "<client-secret-value>"
+  }
+}

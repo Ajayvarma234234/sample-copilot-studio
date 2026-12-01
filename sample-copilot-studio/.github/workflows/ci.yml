@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Install and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Check the server imports
+        run: python -c "import copilot_studio_mcp.copilot_studio_mcp"
+
+      - name: Check the JSON file is valid
+        run: python -m json.tool copilot_studio_mcp/copilot_studio_mcp.json > /dev/null
+
+      - name: Run tests
+        run: python tests/test_copilot_studio.py
+
+      - name: Run the end-to-end demo (fake Copilot Studio)
+        run: python try_copilot_studio.py
